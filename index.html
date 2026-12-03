@@ -1,0 +1,1557 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080f1a">
+  <meta name="description" content="星くずを集め、隕石をかわす60秒の宇宙サバイバル。ダッシュと機体強化で、自己ベストのその先へ。">
+  <title>STARDRIFT — 星くずを、さらって。</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080f1a'/%3E%3Cpath d='M32 8L39 25 56 32 39 39 32 56 25 39 8 32 25 25Z' fill='%23b5ffda'/%3E%3C/svg%3E">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap');
+
+:root{color-scheme:dark;--bg:#080f1a;--white:#eff5eb;--mint:#b5ffda;--muted:#819298;--line:rgba(199,227,217,.17);--peach:#ff9d83;--yellow:#f2e7a2;font-family:'DM Sans','Noto Sans JP',sans-serif;font-synthesis:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:var(--bg);color:var(--white)}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:6px}button{touch-action:manipulation}[hidden]{display:none!important}#universe{position:fixed;inset:0;width:100%;height:100%;touch-action:none}.edge-grain{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 20px #080f1a55}.topbar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:29px 3.5%;z-index:12}.wordmark{display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:1.5px}.wordmark>svg{width:27px;height:27px;fill:var(--mint)}.brand-caption{font:500 10px 'Space Grotesk',sans-serif;letter-spacing:1.8px;color:var(--muted);margin-left:18px;padding-left:25px;border-left:1px solid var(--line)}.top-actions{display:flex;align-items:center;gap:12px}.best{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',monospace;letter-spacing:1px;font-size:16px;margin-right:14px}.best-star{font-size:22px;color:var(--mint)}.best-label{font-size:11px;color:var(--muted);letter-spacing:1.5px}.icon-button{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:rgba(8,15,26,.5);color:var(--white);font-family:'Space Grotesk',sans-serif;font-size:18px;transition:background .2s,border .2s}.icon-button:hover{background:#b5ffda17;border-color:#b5ffda60}.icon-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.sound-on{display:none}.sound-enabled .sound-on{display:block}.sound-enabled .sound-off{display:none}.hero{position:absolute;left:8%;top:50%;transform:translateY(-48%);z-index:3}.eyebrow{display:flex;align-items:center;gap:11px;font:500 12px 'Space Grotesk',sans-serif;letter-spacing:3px;color:var(--mint);margin-bottom:25px}.live-dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 13px #b5ffda70}.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(58px,7.7vw,120px);font-weight:600;line-height:1;letter-spacing:-7px;margin:0 0 23px;position:relative}.hero h1>span{color:transparent;-webkit-text-stroke:1.2px var(--white)}.title-star{width:25px;height:25px;fill:var(--mint);position:absolute;right:-28px;top:-18px;transform:rotate(15deg)}.hero h2{font-size:clamp(22px,2.3vw,34px);font-weight:500;letter-spacing:.1em;margin:0 0 21px}.intro-copy{font-size:14px;line-height:2;color:#9daeb3;letter-spacing:.05em;margin:0 0 30px}.primary-button{display:flex;align-items:center;justify-content:center;gap:15px;background:var(--mint);color:#0b211e;border:1px solid var(--mint);padding:18px 24px;border-radius:6px;font-weight:700;font-size:15px;letter-spacing:.04em;box-shadow:0 0 36px #b5ffda0d;transition:transform .2s,box-shadow .2s,background .2s;min-height:58px}.primary-button:hover{transform:translateY(-2px);box-shadow:0 8px 32px #b5ffda20;background:#caffea}.primary-button:active{transform:translateY(0)}.play-symbol{font-size:13px}.key-badge{font:500 10px 'Space Grotesk',sans-serif;letter-spacing:.6px;border:1px solid #17352c40;border-radius:3px;padding:4px 5px;margin-left:9px}.start-note{font-size:11px;color:var(--muted);margin-top:13px;letter-spacing:.04em}.hero-mechanics{display:flex;align-items:center;gap:24px;margin-top:39px;font-size:11px;letter-spacing:.06em;color:#bac7ca}.hero-mechanics>span{display:flex;align-items:center;gap:8px}.hero-mechanics i{font-size:19px;font-style:normal}.mechanic-star{color:var(--yellow)}.mechanic-meteor{color:var(--peach)}.mechanic-dash{color:var(--mint)}.orbit-note{position:absolute;right:9%;bottom:23%;font:400 10px/1.8 'Space Grotesk',sans-serif;letter-spacing:1.5px;color:#92aaa780;pointer-events:none}.tiny-cross{position:absolute;left:-26px;top:-4px;font-size:23px;color:var(--mint)}.note-line{height:1px;background:linear-gradient(90deg,#b5ffda55,transparent);width:180px;margin:17px 0 10px}.orbit-coord{font-size:9px;letter-spacing:1px;color:#718a8870}.footer{position:fixed;left:3.5%;right:3.5%;bottom:0;height:77px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:5;pointer-events:none}.control-guide{display:flex;gap:26px;color:var(--muted);font-size:11px}.control-guide>span{display:flex;align-items:center;gap:9px}.control-guide svg{width:14px;height:19px;stroke:#aec2c0;stroke-width:1.1;fill:none}.or{color:#526669}kbd{font:400 10px 'Space Grotesk',sans-serif;color:#b2c2c4;border:1px solid #b2c2c433;padding:4px 6px;border-radius:3px;min-width:19px;text-align:center}.footer-phrase{font:400 10px 'Space Grotesk',sans-serif;color:#9fbbb6;letter-spacing:2px;display:flex;align-items:center;gap:24px}.footer-spark{font-size:28px;color:var(--mint)}.hud{position:fixed;top:103px;left:4%;right:4%;display:flex;justify-content:space-between;pointer-events:none;z-index:4}.hud-label{color:#95acae;font:400 10px 'Space Grotesk',sans-serif;letter-spacing:2px}.score-block{min-width:210px}#score{font:500 42px/1.3 'Space Grotesk',sans-serif;letter-spacing:-1px}.combo{color:var(--mint);font-size:11px;min-height:19px}.combo.hot{color:var(--yellow)}.time-block{text-align:center;width:170px}.wave-label{font:500 11px 'Space Grotesk','Noto Sans JP',sans-serif;color:var(--mint);letter-spacing:1.5px}#timer{font:400 42px/1.4 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}.time-track{height:2px;background:#b5ffda1c;border-radius:2px;overflow:hidden}.time-track>div{width:100%;height:100%;background:var(--mint)}.life-block{text-align:right;min-width:210px}#health{font:400 31px/1.8 'Space Grotesk',sans-serif;letter-spacing:6px;color:var(--peach)}#health .empty{opacity:.15}.upgrade-badges{font:400 9px 'Space Grotesk','Noto Sans JP',sans-serif;letter-spacing:1px;color:#8baba3}.countdown{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:10;background:#080f1a44;pointer-events:none}.countdown>span{font:500 130px 'Space Grotesk',sans-serif;color:var(--mint);text-shadow:0 0 80px #b5ffda55;animation:count-in .7s ease both}.countdown p{color:#bbcdc6;font-size:14px;letter-spacing:.1em}.dash-indicator{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;display:flex;align-items:center;gap:12px;z-index:4;pointer-events:none}.dash-spark{font-size:34px;line-height:1;color:var(--mint)}.dash-indicator>div{width:125px}.dash-indicator>div>span{font:500 10px 'Space Grotesk',sans-serif;letter-spacing:1.5px;color:var(--mint)}.dash-track{height:3px;background:#b5ffda20;margin-top:7px;border-radius:5px;overflow:hidden}.dash-track>i{display:block;height:100%;background:var(--mint);width:100%;border-radius:5px}.dash-indicator.cooling .dash-spark,.dash-indicator.cooling>div>span{color:#7b9492}.touch-dash{position:fixed;right:25px;bottom:100px;width:78px;height:78px;border:1px solid #b5ffda55;border-radius:50%;background:#18392f90;color:var(--mint);z-index:6;backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:0}.touch-dash>span{font-size:36px;line-height:1}.touch-dash>small{font:500 9px 'Space Grotesk',sans-serif;letter-spacing:1px}.touch-dash:disabled{opacity:.4}.toast{position:fixed;top:26%;left:50%;transform:translate(-50%,-12px);font-size:14px;letter-spacing:.08em;background:#10231ee8;border:1px solid #b5ffda33;padding:12px 24px;border-radius:30px;color:var(--mint);z-index:15;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;text-align:center;max-width:90vw;white-space:nowrap}.toast.visible{opacity:1;transform:translate(-50%,0)}.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:#050c15bb;backdrop-filter:blur(12px)}.modal-card{max-width:540px;width:100%;padding:46px;border:1px solid #b5ffda30;border-radius:16px;background:linear-gradient(145deg,#14232ded,#0a1422f5);box-shadow:0 30px 100px #0005;text-align:center;max-height:calc(100dvh - 48px);overflow:auto}.modal-card:focus{outline:none}.modal-eyebrow{font:500 11px 'Space Grotesk',sans-serif;letter-spacing:3px;color:var(--mint);margin:0 0 16px}.modal-card h2{font-size:27px;line-height:1.5;letter-spacing:.03em;margin:0 0 14px}.modal-description{font-size:14px;line-height:1.9;color:#a3b7b9;margin:0 0 26px}.modal-card .primary-button{width:100%;margin-top:26px}.secondary-button{border:1px solid var(--line);border-radius:6px;background:transparent;color:#c0d2cd;min-height:47px;padding:12px 18px;font-size:13px;transition:background .2s}.secondary-button:hover{background:#b5ffda0e}.modal-card>.secondary-button{margin-top:12px;width:100%}.help-list{display:grid;gap:15px;text-align:left;margin:27px 0}.help-row{display:flex;gap:16px;align-items:flex-start}.help-symbol{font-size:26px;line-height:1.3;color:var(--mint);width:30px;flex-shrink:0}.help-row:nth-child(1) .help-symbol{color:var(--yellow)}.help-row:nth-child(2) .help-symbol{color:var(--peach)}.help-row strong{font-size:14px;display:block;font-weight:600}.help-row p{font-size:12px;line-height:1.8;color:#95acaf;margin:3px 0 0}.help-keys{font-size:12px;color:#a8bfb9;line-height:2.2;padding-top:18px;border-top:1px solid var(--line)}.modal-card.upgrade-card{max-width:820px;padding:40px}.upgrade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:27px}.upgrade-option{text-align:left;position:relative;background:#09151d80;color:var(--white);border:1px solid #b5ffda30;border-radius:9px;padding:24px 20px;transition:transform .2s,border .2s,background .2s}.upgrade-option:hover{transform:translateY(-5px);background:#b5ffda0a;border-color:var(--mint)}.upgrade-icon{display:block;font-size:35px;color:var(--mint);margin-bottom:25px}.upgrade-option:nth-child(2) .upgrade-icon{color:var(--yellow)}.upgrade-option:nth-child(3) .upgrade-icon{color:var(--peach)}.upgrade-option h3{font-size:16px;margin:0 0 10px}.upgrade-option p{font-size:12px;line-height:1.8;color:#9eb6b6;margin:0}.upgrade-option .upgrade-key{display:inline-block;color:#8ca39f;font:400 10px 'Space Grotesk',sans-serif;border:1px solid var(--line);border-radius:3px;padding:3px 6px;position:absolute;top:20px;right:17px}.result-emblem{width:60px;height:60px;margin:0 auto 25px;color:var(--mint);font-size:55px;line-height:1}.result-score{font:500 70px/1.2 'Space Grotesk',sans-serif;color:var(--white);letter-spacing:-3px}.result-score-label{font:400 10px 'Space Grotesk',sans-serif;letter-spacing:2px;color:#91aaa5;margin:7px 0 10px}.new-record{display:inline-block;font:500 10px 'Space Grotesk',sans-serif;letter-spacing:2px;color:var(--yellow);border:1px solid #f2e7a244;border-radius:3px;padding:5px 10px;margin-bottom:12px}.result-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin:21px 0}.result-stats>div{display:flex;flex-direction:column;gap:7px}.result-stats>div+div{border-left:1px solid var(--line)}.result-stats b{font:500 23px 'Space Grotesk',sans-serif}.result-stats span{font-size:10px;color:#92aaa6}.result-tip{font-size:12px;line-height:1.8;color:#9eb7b1}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.playing #footer{height:62px}.playing .footer-phrase{opacity:.45}.playing #universe{cursor:crosshair}.playing .brand-caption{display:none}@keyframes count-in{from{transform:scale(1.25);opacity:0}25%{opacity:1}to{transform:scale(.95);opacity:1}}@media(min-width:1700px){.hero{left:11%}.hero h1{font-size:130px}.intro-copy{font-size:16px}.hero-mechanics{font-size:13px}}@media(max-width:1000px){.brand-caption{display:none}.hero{left:7%}.hero h1{letter-spacing:-5px}.orbit-note{right:7%;bottom:25%;font-size:9px}.footer-phrase{font-size:9px;letter-spacing:1px}.control-guide{gap:18px}.hero-mechanics{gap:17px;font-size:10px}.life-block,.score-block{min-width:155px}}@media(max-width:680px){.topbar{padding:22px 6%;gap:10px}.wordmark{font-size:14px;gap:7px;letter-spacing:1px}.wordmark>svg{width:22px;height:22px}.top-actions{gap:7px}.icon-button{width:32px;height:32px;font-size:16px}.icon-button svg{width:16px;height:16px}.best{gap:5px;margin-right:3px;font-size:12px;letter-spacing:.5px}.best-star{font-size:18px}.best-label{display:none}.hero{left:7.5%;right:7.5%;top:47%;transform:translateY(-43%)}.eyebrow{font-size:10px;letter-spacing:2.2px;margin-bottom:22px}.hero h1{font-size:clamp(48px,12.5vw,82px);letter-spacing:-3.5px;margin-bottom:24px;display:inline-block}.title-star{width:16px;height:16px;right:-15px;top:-12px}.hero h2{font-size:25px;margin-bottom:18px}.intro-copy{font-size:13px;line-height:2;margin-bottom:27px}.primary-button{font-size:14px;min-height:56px;padding:16px 21px}.start-note{font-size:10px}.hero-mechanics{font-size:10px;gap:17px;margin-top:30px}.hero-mechanics i{font-size:17px}.orbit-note{display:none}.footer{left:6%;right:6%;height:78px;align-items:center}.control-guide{gap:15px;font-size:10px;flex-wrap:wrap;max-width:300px}.control-guide kbd{font-size:9px}.control-guide .pause-hint{display:none}.footer-phrase{display:none}.hud{top:92px;left:6%;right:6%;gap:5px}.hud-label{font-size:8px;letter-spacing:1.3px}#score{font-size:29px}.score-block,.life-block{min-width:0;flex:1}.time-block{width:105px}.wave-label{font-size:8px;letter-spacing:.7px}#timer{font-size:30px;line-height:1.5}#health{font-size:21px;letter-spacing:3px;line-height:2}.combo{font-size:9px;max-width:120px}.upgrade-badges{font-size:7px;letter-spacing:.4px}.dash-indicator{bottom:91px;left:6%;transform:none;gap:8px}.dash-indicator kbd{display:none}.dash-indicator>div{width:103px}.dash-indicator>div>span{font-size:9px}.touch-dash{right:6%;bottom:87px;display:flex}.modal{padding:16px}.modal-card{padding:30px 25px;max-height:calc(100dvh - 32px);border-radius:12px}.modal-card h2{font-size:23px}.modal-card.upgrade-card{padding:30px 22px}.upgrade-grid{grid-template-columns:1fr;gap:10px;margin-top:21px}.upgrade-option{padding:17px 17px 17px 63px;min-height:90px}.upgrade-icon{position:absolute;left:19px;top:24px;font-size:27px;margin:0}.upgrade-option h3{font-size:14px;margin-bottom:5px}.upgrade-option p{font-size:11px;padding-right:12px}.upgrade-option .upgrade-key{top:10px;right:10px;font-size:8px}.result-score{font-size:58px}.result-emblem{margin-bottom:17px}.result-stats{margin:17px 0;padding:16px 0}.result-stats b{font-size:22px}.result-stats span{font-size:9px}.toast{top:28%;font-size:11px;padding:10px 17px}.countdown>span{font-size:100px}.countdown p{font-size:12px}}@media(pointer:coarse){.touch-dash:not([hidden]){display:flex}.control-guide>span:first-child kbd,.control-guide>span:first-child .or{display:none}.control-guide>span:first-child svg{display:none}.control-guide>span:first-child:before{content:'指でなぞって'}.control-guide>span:nth-child(2) kbd{display:none}.control-guide>span:nth-child(2):before{content:'ϟ ボタンで';color:#b5ffda}}@media(max-height:650px) and (min-width:681px){.hero{top:53%}.hero h1{font-size:70px;margin-bottom:14px}.hero h2{font-size:24px;margin-bottom:12px}.eyebrow{margin-bottom:15px}.intro-copy{margin-bottom:18px;font-size:12px}.hero-mechanics{margin-top:20px}.footer{height:55px}.start-note{font-size:10px}}@media(max-height:650px) and (max-width:680px){.hero{top:49%}.hero h1{font-size:48px;margin-bottom:12px}.hero h2{font-size:21px;margin-bottom:12px}.eyebrow{margin-bottom:14px}.intro-copy{font-size:11px;margin-bottom:17px}.hero-mechanics{margin-top:17px}.start-note{font-size:9px}.footer{height:51px}.topbar{padding-top:15px}.touch-dash{bottom:62px}.dash-indicator{bottom:67px}.modal-card{padding:23px}.modal-card h2{font-size:20px}.result-emblem{display:none}.result-stats{padding:12px 0;margin:10px 0}.result-score{font-size:48px}.modal-card .primary-button{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+  <canvas id="universe" aria-label="星くずを集め、隕石をかわす宇宙ゲーム"></canvas>
+  <div class="edge-grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="./" aria-label="STARDRIFT ホーム"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 1 4 11 11 4-11 4-4 11-4-11L1 16l11-4Z"/></svg><span>STARDRIFT</span><span class="brand-caption">A LITTLE SPACE ESCAPE</span></a>
+    <div class="top-actions">
+      <div class="best"><span class="best-star">✧</span><span class="best-label">BEST</span><span id="best-score">000000</span></div>
+      <button id="sound-button" class="icon-button" aria-label="サウンドをオンにする" title="サウンド切り替え（M）"><svg id="sound-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-5 4H3v6h3l5 4V5Z"/><path class="sound-off" d="m16 9 5 6m0-6-5 6"/><path class="sound-on" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button>
+      <button id="help-button" class="icon-button" aria-label="遊び方を見る" title="遊び方">?</button>
+      <button id="pause-button" class="icon-button" aria-label="一時停止" title="一時停止（P / Esc）" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="eyebrow"><span class="live-dot"></span>60 SECOND SPACE RUN</div>
+      <h1>STAR<span>DRIFT</span><svg class="title-star" viewBox="0 0 36 36" aria-hidden="true"><path d="m18 0 4 14 14 4-14 4-4 14-4-14L0 18l14-4Z"/></svg></h1>
+      <h2>星くずを、さらって。</h2>
+      <p class="intro-copy">きらめく星を集めて、隕石をすり抜ける。<br>たった60秒の、小さな宇宙逃避行。</p>
+      <button id="start-button" class="primary-button"><span class="play-symbol">▶</span>宇宙へ飛び出す<span class="key-badge">SPACE</span></button>
+      <div class="start-note">何度でも挑戦。ベストはこのブラウザに記録。</div>
+      <div class="hero-mechanics"><span><i class="mechanic-star">✦</i>星をあつめる</span><span><i class="mechanic-meteor">◈</i>隕石をよける</span><span><i class="mechanic-dash">ϟ</i>ダッシュで突破</span></div>
+    </section>
+    <aside id="orbit-note" class="orbit-note" aria-hidden="true"><span class="tiny-cross">+</span><span>YOUR NEXT ADVENTURE<br>IS JUST 60 SECONDS AWAY.</span><div class="note-line"></div><span class="orbit-coord">SECTOR 07 · UNKNOWN ORBIT</span></aside>
+
+    <section id="hud" class="hud" aria-label="ゲームの状態" hidden>
+      <div class="score-block"><span class="hud-label">STARDUST</span><div id="score">000000</div><div id="combo" class="combo">星を集めてコンボをつなごう</div></div>
+      <div class="time-block"><div class="wave-label" id="wave-label">WAVE 01 / 漂流</div><div id="timer">01:00</div><div class="time-track"><div id="time-fill"></div></div></div>
+      <div class="life-block"><span class="hud-label">HULL INTEGRITY</span><div id="health" aria-label="残りライフ3">♥ ♥ ♥</div><div id="upgrade-badges" class="upgrade-badges">FLIGHT SYSTEMS ONLINE</div></div>
+    </section>
+
+    <div id="countdown" class="countdown" aria-live="assertive" hidden><span id="countdown-number">3</span><p>星を集めて、60秒を生き抜こう。</p></div>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="dash-indicator" class="dash-indicator" hidden><span class="dash-spark">ϟ</span><div><span id="dash-status">DASH READY</span><div class="dash-track"><i id="dash-fill"></i></div></div><kbd>SPACE</kbd></div>
+    <button id="touch-dash" class="touch-dash" aria-label="ダッシュする" hidden><span>ϟ</span><small>DASH</small></button>
+
+    <div id="modal" class="modal" hidden>
+      <section class="modal-card" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"></section>
+    </div>
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="control-guide"><span><kbd>W A S D</kbd><span class="or">/</span><svg viewBox="0 0 18 22" aria-hidden="true"><rect x="3" y="1" width="12" height="19" rx="6"/><path d="M9 1v7"/></svg>移動</span><span><kbd>SPACE</kbd>ダッシュ</span><span class="pause-hint"><kbd>P</kbd>一時停止</span></div>
+    <span class="footer-phrase">COLLECT. DODGE. REPEAT.<span class="footer-spark">✳</span></span>
+  </footer>
+  <div id="announcer" class="sr-only" aria-live="polite"></div>
+  <script type="module">
+const { GameEngine } = (() => {
+/** STARDRIFT simulation. Default world: 1200 × 800; width adapts to the viewport. */
+const DEFAULT_WIDTH = 1200;
+const DEFAULT_HEIGHT = 800;
+const TAU = Math.PI * 2;
+const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+class GameEngine {
+  constructor({ onEvent = () => {}, random = Math.random } = {}) {
+    this.onEvent = onEvent;
+    this.random = random;
+    this.duration = 60;
+    this.width = DEFAULT_WIDTH;
+    this.height = DEFAULT_HEIGHT;
+    this.reset();
+  }
+
+  _emit(type, details = {}) {
+    this.onEvent({ type, ...details });
+  }
+
+  _rand(low, high) {
+    return low + this.random() * (high - low);
+  }
+
+  reset() {
+    this.state = 'ready';
+    this.elapsed = 0;
+    this.visualTime = 0;
+    this.score = 0;
+    this.combo = 0;
+    this.maxCombo = 0;
+    this.multiplier = 1;
+    this.collected = 0;
+    this.wave = 1;
+    this.shake = 0;
+    this.dashMaxCooldown = 2;
+    this.upgrades = { magnet: 0, speed: 0, shield: 0 };
+    this.upgradeChoices = [];
+    this.player = {
+      x: this.width / 2, y: this.height * 0.5875, vx: 0, vy: 0, r: 15,
+      hp: 3, maxHp: 3, invincible: 0, dashTime: 0, dashCooldown: 0,
+      angle: -Math.PI / 2, shieldTime: 0, magnetTime: 0, trail: [],
+    };
+    this.stars = [];
+    this.meteors = [];
+    this.particles = [];
+    this.pickups = [];
+    this.floatingTexts = [];
+    this.stats = { score: 0, collected: 0, maxCombo: 0, dashes: 0, destroyed: 0, survived: 0 };
+    this._lastDirection = { x: 0, y: -1 };
+    this._dashDirection = { x: 0, y: -1 };
+    this._comboTimer = 0;
+    this._starTimer = 0.5;
+    this._meteorTimer = 1.6;
+    this._pickupTimer = 10;
+    this._nextUpgrade = 20;
+    this._trailTimer = 0;
+    this._particleTimer = 0;
+    this._id = 0;
+    for (let index = 0; index < 16; index += 1) this._spawnStar();
+    return this;
+  }
+
+  /** Preserve the current run while adapting to a portrait or landscape viewport. */
+  resize(width = DEFAULT_WIDTH, height = DEFAULT_HEIGHT) {
+    const nextWidth = clamp(Number.isFinite(width) ? width : DEFAULT_WIDTH, 420, DEFAULT_WIDTH);
+    const nextHeight = Math.max(480, Number.isFinite(height) ? height : DEFAULT_HEIGHT);
+    if (nextWidth === this.width && nextHeight === this.height) return this;
+    const scaleX = nextWidth / this.width;
+    const scaleY = nextHeight / this.height;
+    const scalePosition = (object) => {
+      object.x *= scaleX;
+      object.y *= scaleY;
+    };
+    scalePosition(this.player);
+    for (const point of this.player.trail) scalePosition(point);
+    for (const list of [this.stars, this.meteors, this.particles, this.pickups, this.floatingTexts]) {
+      for (const object of list) scalePosition(object);
+    }
+    for (const meteor of this.meteors) {
+      meteor.targetX *= scaleX;
+      meteor.targetY *= scaleY;
+    }
+    // Speeds and radii remain constant so movement and collision feel stay familiar.
+    this.width = nextWidth;
+    this.height = nextHeight;
+    return this;
+  }
+
+  start() {
+    this.reset();
+    this.state = 'playing';
+    this._emit('start');
+    return this;
+  }
+
+  pause() {
+    if (this.state !== 'playing') return false;
+    this.state = 'paused';
+    this._emit('pause');
+    return true;
+  }
+
+  resume() {
+    if (this.state !== 'paused') return false;
+    this.state = 'playing';
+    this._emit('resume');
+    return true;
+  }
+
+  dash() {
+    const player = this.player;
+    if (this.state !== 'playing' || player.dashCooldown > 0 || player.dashTime > 0) return false;
+    this._dashDirection = { ...this._lastDirection };
+    player.dashTime = 0.29;
+    player.dashCooldown = this.dashMaxCooldown;
+    player.invincible = Math.max(player.invincible, 0.38);
+    this.shake = Math.max(this.shake, 3.5);
+    this.stats.dashes += 1;
+    this._burst(player.x, player.y, '#a9ead9', 15, 210);
+    this._emit('dash', { x: player.x, y: player.y });
+    return true;
+  }
+
+  chooseUpgrade(id) {
+    if (this.state !== 'upgrade' || !this.upgradeChoices.some((choice) => choice.id === id)) return false;
+    this.upgrades[id] += 1;
+    if (id === 'speed') this.dashMaxCooldown = Math.max(0.9, 2 - this.upgrades.speed * 0.45);
+    if (id === 'shield') {
+      this.player.maxHp = Math.min(5, this.player.maxHp + 1);
+      this.player.hp = Math.min(this.player.maxHp, this.player.hp + 2);
+      this.player.shieldTime = 5;
+    }
+    this.player.invincible = Math.max(this.player.invincible, 1.8);
+    this.player.dashCooldown = 0;
+    this.state = 'playing';
+    this.upgradeChoices = [];
+    this._burst(this.player.x, this.player.y, '#d2ed86', 28, 180);
+    this._emit('upgradeChosen', { id, level: this.upgrades[id] });
+    return true;
+  }
+
+  update(dt, input = {}) {
+    if (!Number.isFinite(dt) || dt <= 0) return;
+    // A resumed browser tab must never fast-forward through an entire run.
+    dt = Math.min(dt, 0.05);
+    this.visualTime += dt;
+    if (this.state !== 'playing') return;
+    this.elapsed = Math.min(this.duration, this.elapsed + dt);
+    this.wave = Math.min(3, 1 + Math.floor(this.elapsed / 20));
+    this.shake = Math.max(0, this.shake - dt * 22);
+    this._updatePlayer(dt, input);
+    this._updateParticles(dt);
+    this._updateStars(dt);
+    this._updateMeteors(dt);
+    if (this.state !== 'playing') return;
+    this._updatePickups(dt);
+    this._updateSpawning(dt);
+    this._comboTimer = Math.max(0, this._comboTimer - dt);
+    if (this._comboTimer === 0) {
+      this.combo = 0;
+      this.multiplier = 1;
+    }
+    this._syncStats();
+    if (this.elapsed >= this.duration) {
+      this._finish('won');
+    } else if (this.elapsed >= this._nextUpgrade) {
+      this._nextUpgrade += 20;
+      this._offerUpgrade();
+    }
+  }
+
+  _updatePlayer(dt, input) {
+    const player = this.player;
+    for (const key of ['invincible', 'dashTime', 'dashCooldown', 'shieldTime', 'magnetTime']) {
+      player[key] = Math.max(0, player[key] - dt);
+    }
+    const keys = input.keys || new Set();
+    const hasKey = (...names) => names.some((name) => keys.has(name));
+    let dx = (hasKey('ArrowRight', 'arrowright', 'd', 'D', 'KeyD') ? 1 : 0) - (hasKey('ArrowLeft', 'arrowleft', 'a', 'A', 'KeyA') ? 1 : 0);
+    let dy = (hasKey('ArrowDown', 'arrowdown', 's', 'S', 'KeyS') ? 1 : 0) - (hasKey('ArrowUp', 'arrowup', 'w', 'W', 'KeyW') ? 1 : 0);
+    let length = Math.hypot(dx, dy);
+    let desiredSpeed = 330 + this.upgrades.speed * 45;
+    if (length > 0) {
+      dx /= length;
+      dy /= length;
+    } else if (input.active && Number.isFinite(input.x) && Number.isFinite(input.y)) {
+      dx = clamp(input.x, 24, this.width - 24) - player.x;
+      dy = clamp(input.y, 110, this.height - 70) - player.y;
+      length = Math.hypot(dx, dy);
+      if (length > 3) {
+        dx /= length;
+        dy /= length;
+        desiredSpeed = Math.min(desiredSpeed, length * 8);
+      } else {
+        dx = 0;
+        dy = 0;
+      }
+    }
+    if (Math.hypot(dx, dy) > 0.1) this._lastDirection = { x: dx, y: dy };
+    if (player.dashTime > 0) {
+      player.vx = this._dashDirection.x * (1000 + this.upgrades.speed * 80);
+      player.vy = this._dashDirection.y * (1000 + this.upgrades.speed * 80);
+    } else {
+      const easing = 1 - Math.exp(-dt * 15);
+      player.vx += (dx * desiredSpeed - player.vx) * easing;
+      player.vy += (dy * desiredSpeed - player.vy) * easing;
+    }
+    player.x = clamp(player.x + player.vx * dt, 24, this.width - 24);
+    player.y = clamp(player.y + player.vy * dt, 110, this.height - 70);
+    if (Math.hypot(player.vx, player.vy) > 8) {
+      const targetAngle = Math.atan2(player.vy, player.vx);
+      let difference = targetAngle - player.angle;
+      while (difference > Math.PI) difference -= TAU;
+      while (difference < -Math.PI) difference += TAU;
+      player.angle += difference * (1 - Math.exp(-dt * 12));
+    }
+    this._trailTimer -= dt;
+    if (this._trailTimer <= 0) {
+      this._trailTimer = player.dashTime > 0 ? 0.015 : 0.035;
+      player.trail.unshift({ x: player.x, y: player.y, angle: player.angle, life: 1, dash: player.dashTime > 0 });
+    }
+    for (const point of player.trail) point.life -= dt * 2.8;
+    player.trail = player.trail.filter((point) => point.life > 0).slice(0, 24);
+    this._particleTimer -= dt;
+    if (this._particleTimer <= 0 && Math.hypot(player.vx, player.vy) > 15) {
+      this._particleTimer = 0.03;
+      const angle = player.angle + Math.PI;
+      this.particles.push({
+        x: player.x + Math.cos(angle) * 15, y: player.y + Math.sin(angle) * 15,
+        vx: Math.cos(angle) * this._rand(30, 80) + this._rand(-12, 12),
+        vy: Math.sin(angle) * this._rand(30, 80) + this._rand(-12, 12),
+        life: 0.35, maxLife: 0.35, size: this._rand(1, 3), color: '#b6e9dd', type: 'spark',
+      });
+    }
+  }
+
+  _spawnStar(x, y) {
+    this.stars.push({
+      id: ++this._id,
+      x: x ?? this._rand(65, this.width - 65),
+      y: y ?? this._rand(145, this.height - 120),
+      r: 6, phase: this._rand(0, TAU), life: this._rand(12, 18), value: 20,
+    });
+  }
+
+  _updateStars(dt) {
+    const player = this.player;
+    const magnetRadius = 45 + this.upgrades.magnet * 65 + (player.magnetTime > 0 ? 150 : 0);
+    for (let index = this.stars.length - 1; index >= 0; index -= 1) {
+      const star = this.stars[index];
+      star.life -= dt;
+      if (star.life <= 0) {
+        this.stars.splice(index, 1);
+        continue;
+      }
+      let dist = distance(player, star);
+      if (dist < magnetRadius && dist > 0.1) {
+        const force = (180 + (1 - dist / magnetRadius) * 400) * dt;
+        star.x += ((player.x - star.x) / dist) * Math.min(force, dist);
+        star.y += ((player.y - star.y) / dist) * Math.min(force, dist);
+        dist = distance(player, star);
+      }
+      if (dist < player.r + star.r + 9) {
+        this.stars.splice(index, 1);
+        this.combo += 1;
+        this.maxCombo = Math.max(this.maxCombo, this.combo);
+        this.multiplier = Math.min(5, 1 + Math.floor(this.combo / 5));
+        this._comboTimer = 3.3 + this.upgrades.magnet * 0.2;
+        const gained = star.value * this.multiplier;
+        this.score += gained;
+        this.collected += 1;
+        this._burst(star.x, star.y, '#d2ed86', 9, 130);
+        this.floatingTexts.push({ x: star.x, y: star.y, text: `+${gained}`, color: '#d2ed86', life: 0.8, maxLife: 0.8 });
+        this._emit('pickup', { kind: 'star', x: star.x, y: star.y, score: gained, combo: this.combo, multiplier: this.multiplier });
+      }
+    }
+  }
+
+  _spawnMeteor() {
+    const side = Math.floor(this.random() * 4);
+    const radius = this._rand(16, 31) + this.wave * 1.5;
+    let x;
+    let y;
+    if (side === 0) { x = -radius - 8; y = this._rand(150, this.height - 100); }
+    if (side === 1) { x = this.width + radius + 8; y = this._rand(150, this.height - 100); }
+    if (side === 2) { x = this._rand(80, this.width - 80); y = 80 - radius - 40; }
+    if (side === 3) { x = this._rand(80, this.width - 80); y = this.height + radius + 8; }
+    const aimed = this.random() < 0.48;
+    const targetX = aimed ? this.player.x + this._rand(-140, 140) : this._rand(120, this.width - 120);
+    const targetY = aimed ? this.player.y + this._rand(-100, 100) : this._rand(170, this.height - 140);
+    const length = Math.hypot(targetX - x, targetY - y) || 1;
+    const speed = this._rand(95, 145) + this.elapsed * 1.6;
+    this.meteors.push({
+      id: ++this._id, x, y, vx: ((targetX - x) / length) * speed, vy: ((targetY - y) / length) * speed,
+      r: radius, rotation: this._rand(0, TAU), spin: this._rand(-0.8, 0.8),
+      shape: Array.from({ length: 9 }, () => this._rand(0.72, 1.15)),
+      warning: this.wave === 1 ? 1.05 : 0.8, active: false,
+      targetX: clamp(x, 34, this.width - 34), targetY: clamp(y, 118, this.height - 100),
+      color: this.random() > 0.3 ? '#b98074' : '#7c8b9f',
+    });
+  }
+
+  _updateMeteors(dt) {
+    const player = this.player;
+    for (let index = this.meteors.length - 1; index >= 0; index -= 1) {
+      const meteor = this.meteors[index];
+      if (meteor.warning > 0) {
+        meteor.warning = Math.max(0, meteor.warning - dt);
+        meteor.active = meteor.warning === 0;
+        continue;
+      }
+      meteor.x += meteor.vx * dt;
+      meteor.y += meteor.vy * dt;
+      meteor.rotation += meteor.spin * dt;
+      if (meteor.x < -120 || meteor.x > this.width + 120 || meteor.y < -140 || meteor.y > this.height + 140) {
+        this.meteors.splice(index, 1);
+        continue;
+      }
+      const dist = distance(player, meteor);
+      if (player.dashTime > 0 && dist < player.r + meteor.r + 35) {
+        this._destroyMeteor(index, true);
+      } else if (dist < player.r * 0.72 + meteor.r * 0.83) {
+        if (player.invincible > 0) continue;
+        if (player.shieldTime > 0) {
+          player.shieldTime = 0;
+          player.invincible = 1.2;
+          this._destroyMeteor(index, false);
+          this.shake = 5;
+          this._emit('pickup', { kind: 'shieldBreak', x: player.x, y: player.y });
+        } else {
+          this.meteors.splice(index, 1);
+          this._damage();
+          if (this.state !== 'playing') return;
+        }
+      }
+    }
+  }
+
+  _destroyMeteor(index, awardScore) {
+    const meteor = this.meteors[index];
+    this.meteors.splice(index, 1);
+    this._burst(meteor.x, meteor.y, '#edb293', 18, 230);
+    this.shake = Math.max(this.shake, 5);
+    if (awardScore) {
+      const gained = 30 * this.multiplier;
+      this.score += gained;
+      this.stats.destroyed += 1;
+      this.floatingTexts.push({ x: meteor.x, y: meteor.y, text: `+${gained}`, color: '#edb293', life: 1, maxLife: 1 });
+      this._emit('pickup', { kind: 'meteor', x: meteor.x, y: meteor.y, score: gained });
+    }
+  }
+
+  _damage() {
+    const player = this.player;
+    player.hp = Math.max(0, player.hp - 1);
+    player.invincible = 2.3;
+    this.combo = 0;
+    this.multiplier = 1;
+    this._comboTimer = 0;
+    this.shake = 12;
+    this._burst(player.x, player.y, '#ed998a', 24, 240);
+    this._emit('damage', { hp: player.hp, x: player.x, y: player.y });
+    if (player.hp === 0) this._finish('lost');
+  }
+
+  _spawnPickup() {
+    const type = this.player.hp < this.player.maxHp && this.random() < 0.55 ? 'repair' : (this.random() < 0.5 ? 'shield' : 'magnet');
+    this.pickups.push({
+      id: ++this._id, type, x: this._rand(140, this.width - 140), y: this._rand(190, this.height - 150),
+      r: 16, phase: this._rand(0, TAU), life: 13,
+    });
+  }
+
+  _updatePickups(dt) {
+    for (let index = this.pickups.length - 1; index >= 0; index -= 1) {
+      const pickup = this.pickups[index];
+      pickup.life -= dt;
+      if (pickup.life <= 0) {
+        this.pickups.splice(index, 1);
+      } else if (distance(pickup, this.player) < this.player.r + pickup.r + 8) {
+        this.pickups.splice(index, 1);
+        if (pickup.type === 'repair') this.player.hp = Math.min(this.player.maxHp, this.player.hp + 1);
+        if (pickup.type === 'shield') this.player.shieldTime = 7;
+        if (pickup.type === 'magnet') this.player.magnetTime = 9;
+        this._burst(pickup.x, pickup.y, '#a9ead9', 20, 150);
+        this._emit('pickup', { kind: pickup.type, x: pickup.x, y: pickup.y });
+      }
+    }
+  }
+
+  _updateSpawning(dt) {
+    this._starTimer -= dt;
+    this._meteorTimer -= dt;
+    this._pickupTimer -= dt;
+    if (this._starTimer <= 0) {
+      this._starTimer = this._rand(0.22, 0.45);
+      if (this.stars.length < 24) {
+        this._spawnStar();
+        if (this.random() < 0.35 && this.stars.length < 24) {
+          const last = this.stars[this.stars.length - 1];
+          this._spawnStar(clamp(last.x + this._rand(-65, 65), 65, this.width - 65), clamp(last.y + this._rand(-65, 65), 145, this.height - 120));
+        }
+      }
+    }
+    if (this._meteorTimer <= 0) {
+      const density = Math.max(0.55, this.width / DEFAULT_WIDTH);
+      this._meteorTimer = Math.max(0.42, 1.25 - this.elapsed * 0.012) * this._rand(0.8, 1.2) / density;
+      if (this.meteors.length < 20) this._spawnMeteor();
+      if (this.wave === 3 && this.random() < 0.14 && this.meteors.length < 20) this._spawnMeteor();
+    }
+    if (this._pickupTimer <= 0) {
+      this._pickupTimer = this._rand(9, 13);
+      if (this.pickups.length < 2) this._spawnPickup();
+    }
+  }
+
+  _burst(x, y, color, count, speed) {
+    for (let index = 0; index < count; index += 1) {
+      const angle = this._rand(0, TAU);
+      const velocity = this._rand(speed * 0.2, speed);
+      const life = this._rand(0.3, 0.85);
+      this.particles.push({ x, y, vx: Math.cos(angle) * velocity, vy: Math.sin(angle) * velocity,
+        life, maxLife: life, color, size: this._rand(1.5, 4), type: index % 4 === 0 ? 'ring' : 'spark' });
+    }
+    // Bounded particle count keeps repeated dash chains smooth on mobile.
+    if (this.particles.length > 500) this.particles.splice(0, this.particles.length - 500);
+  }
+
+  _updateParticles(dt) {
+    for (let index = this.particles.length - 1; index >= 0; index -= 1) {
+      const particle = this.particles[index];
+      particle.life -= dt;
+      if (particle.life <= 0) { this.particles.splice(index, 1); continue; }
+      particle.x += particle.vx * dt;
+      particle.y += particle.vy * dt;
+      particle.vx *= Math.exp(-dt * 3);
+      particle.vy *= Math.exp(-dt * 3);
+    }
+    for (let index = this.floatingTexts.length - 1; index >= 0; index -= 1) {
+      const floating = this.floatingTexts[index];
+      floating.life -= dt;
+      floating.y -= 35 * dt;
+      if (floating.life <= 0) this.floatingTexts.splice(index, 1);
+    }
+  }
+
+  _offerUpgrade() {
+    this.state = 'upgrade';
+    this.upgradeChoices = [
+      { id: 'magnet', title: 'スターマグネット', description: '遠くの星くずも、ふわりと引き寄せる。', label: '収集範囲 UP' },
+      { id: 'speed', title: 'クイックブースト', description: '移動が速くなり、ダッシュの待ち時間が短くなる。', label: 'スピード UP' },
+      { id: 'shield', title: 'セーフティシールド', description: '耐久力を増やし、ライフを回復。シールド付き。', label: 'ライフ回復' },
+    ];
+    this._emit('upgrade', { choices: this.upgradeChoices, wave: this.wave });
+  }
+
+  _syncStats() {
+    this.stats.score = this.score;
+    this.stats.collected = this.collected;
+    this.stats.maxCombo = this.maxCombo;
+    this.stats.survived = this.elapsed;
+  }
+
+  _finish(reason) {
+    if (this.state !== 'playing') return;
+    if (reason === 'won') {
+      const bonus = 300 + this.player.hp * 100;
+      this.score += bonus;
+      this.stats.finishBonus = bonus;
+    }
+    this.state = reason;
+    this._syncStats();
+    this._emit('end', { reason, stats: { ...this.stats } });
+  }
+}
+
+return { GameEngine };
+})();
+
+const { Renderer } = (() => {
+const TAU = Math.PI * 2;
+const INK = '#080f1a';
+const MINT = '#b5ffda';
+const PEACH = '#ff9d83';
+const CREAM = '#eef5e8';
+
+function seeded(seed) {
+  return () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+
+function sparkPath(ctx, x, y, radius, inner = .26) {
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4 - Math.PI / 2;
+    const r = i % 2 ? radius * inner : radius;
+    const px = x + Math.cos(a) * r;
+    const py = y + Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+}
+
+function circle(ctx, x, y, r) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, TAU);
+}
+
+class Renderer {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d', { alpha: false });
+    this.scale = 1;
+    this.offsetX = 0;
+    this.offsetY = 0;
+    this.motionReduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const random = seeded(83621);
+    this.backgroundStars = Array.from({ length: 220 }, () => ({
+      x: random(), y: random(), r: .45 + random() * 1.05,
+      alpha: .12 + random() * .48, phase: random() * TAU,
+      color: random() > .7 ? '#c6d8ff' : CREAM,
+    }));
+    this.idleStars = Array.from({ length: 11 }, () => ({
+      x: 670 + random() * 470, y: 170 + random() * 470,
+      r: 3 + random() * 3, phase: random() * TAU,
+    }));
+    this.background = document.createElement('canvas');
+    this.resize();
+  }
+
+  resize() {
+    const bounds = this.canvas.getBoundingClientRect();
+    this.width = Math.max(1, bounds.width || window.innerWidth);
+    this.height = Math.max(1, bounds.height || window.innerHeight);
+    this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.canvas.width = Math.round(this.width * this.dpr);
+    this.canvas.height = Math.round(this.height * this.dpr);
+    this.worldWidth = Math.min(1200, Math.max(420, this.width / this.height * 800));
+    this.worldHeight = 800;
+    this.scale = Math.min(this.width / this.worldWidth, this.height / this.worldHeight);
+    this.offsetX = (this.width - this.worldWidth * this.scale) / 2;
+    this.offsetY = (this.height - this.worldHeight * this.scale) / 2;
+    // The title illustration keeps its composition; the actual arena adapts.
+    this.idleScale = Math.min(this.width / 1200, this.height / 800);
+    this.idleOffsetX = (this.width - 1200 * this.idleScale) / 2;
+    this.idleOffsetY = (this.height - 800 * this.idleScale) / 2;
+    this.background.width = this.canvas.width;
+    this.background.height = this.canvas.height;
+    const bg = this.background.getContext('2d', { alpha: false });
+    bg.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    bg.fillStyle = INK;
+    bg.fillRect(0, 0, this.width, this.height);
+    const bloom = bg.createRadialGradient(this.width * .73, this.height * .45, 0, this.width * .73, this.height * .45, Math.max(this.width, this.height) * .67);
+    bloom.addColorStop(0, '#142c3a');
+    bloom.addColorStop(.38, '#0b1c2b');
+    bloom.addColorStop(1, INK);
+    bg.fillStyle = bloom;
+    bg.fillRect(0, 0, this.width, this.height);
+    const lowerGlow = bg.createRadialGradient(this.width * .9, this.height * 1.1, 0, this.width * .9, this.height * 1.1, this.width * .6);
+    lowerGlow.addColorStop(0, '#152c32');
+    lowerGlow.addColorStop(1, '#152c3200');
+    bg.fillStyle = lowerGlow;
+    bg.fillRect(0, 0, this.width, this.height);
+    // The quiet grain is cached; gameplay redraws do not regenerate it.
+    const random = seeded(33219);
+    for (let i = 0; i < Math.min(5500, this.width * this.height / 180); i++) {
+      bg.fillStyle = `rgba(185,216,226,${random() * .035})`;
+      bg.fillRect(random() * this.width, random() * this.height, 1, 1);
+    }
+  }
+
+  pointerToWorld(clientX, clientY) {
+    const bounds = this.canvas.getBoundingClientRect();
+    return {
+      x: Math.max(22, Math.min(this.worldWidth - 22, (clientX - bounds.left - this.offsetX) / this.scale)),
+      y: Math.max(90, Math.min(730, (clientY - bounds.top - this.offsetY) / this.scale)),
+    };
+  }
+
+  render(engine, time = 0, dt = 0) {
+    const ctx = this.ctx;
+    const ambientTime = this.motionReduced ? 0 : time;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(this.background, 0, 0, this.width, this.height);
+    this.drawStarfield(ctx, ambientTime);
+
+    ctx.save();
+    let shakeX = 0, shakeY = 0;
+    if (engine?.state === 'playing' && engine.shake > 0 && !this.motionReduced) {
+      const magnitude = Math.min(7, engine.shake * 14);
+      shakeX = Math.sin(time * 93) * magnitude;
+      shakeY = Math.cos(time * 121) * magnitude;
+    }
+    const idle = !engine || engine.state === 'ready';
+    if (idle) {
+      ctx.translate(this.idleOffsetX, this.idleOffsetY);
+      ctx.scale(this.idleScale, this.idleScale);
+      this.drawOrbits(ctx, ambientTime);
+      this.drawIdle(ctx, ambientTime);
+    } else {
+      ctx.translate(this.offsetX + shakeX, this.offsetY + shakeY);
+      ctx.scale(this.scale, this.scale);
+      this.drawOrbits(ctx, ambientTime);
+      this.drawPlayfield(ctx);
+      for (const star of engine.stars || []) this.drawStar(ctx, star, time);
+      for (const pickup of engine.pickups || []) this.drawPickup(ctx, pickup, time);
+      for (const meteor of engine.meteors || []) this.drawMeteor(ctx, meteor, time);
+      this.drawParticles(ctx, engine.particles || [], time);
+      if (engine.player) this.drawPlayer(ctx, engine.player, time);
+      this.drawFloatingTexts(ctx, engine.floatingTexts || []);
+    }
+    ctx.restore();
+    this.drawVignette(ctx);
+    ctx.globalAlpha = 1;
+  }
+
+  drawStarfield(ctx, time) {
+    for (const star of this.backgroundStars) {
+      const alpha = star.alpha * (.8 + Math.sin(time * .55 + star.phase) * .2);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = star.color;
+      circle(ctx, star.x * this.width, star.y * this.height, star.r);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  drawOrbits(ctx, time) {
+    ctx.save();
+    ctx.translate(855, 405);
+    ctx.rotate(-.36 + Math.sin(time * .015) * .03);
+    for (let i = 0; i < 4; i++) {
+      ctx.strokeStyle = i === 1 ? 'rgba(171,214,221,.11)' : 'rgba(171,214,221,.055)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 275 + i * 112, 205 + i * 77, 0, 0, TAU);
+      ctx.stroke();
+    }
+    ctx.setLineDash([2, 10]);
+    ctx.strokeStyle = 'rgba(171,214,221,.07)';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 427, 310, 0, 0, TAU);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const a = -.65 + time * .012;
+    const x = Math.cos(a) * 388;
+    const y = Math.sin(a) * 282;
+    ctx.fillStyle = '#799ba5';
+    circle(ctx, x, y, 2.5);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  drawIdle(ctx, time) {
+    // A little solar system gives the start screen a sense of place.
+    this.drawPlanet(ctx, 1003, 231, 48, time);
+    this.drawMeteor(ctx, { x: 1060, y: 620, r: 27, rotation: .45 + time * .025, shape: [.8, 1, .88, .75, 1, .82, .94, .78], active: true }, time, true);
+    this.drawMeteor(ctx, { x: 733, y: 656, r: 9, rotation: time * -.035, shape: [.9, .7, 1, .85, .9, .75], active: true }, time, true);
+    for (const star of this.idleStars) this.drawStar(ctx, star, time, .68);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(181,255,218,.12)';
+    ctx.lineWidth = 1.3;
+    ctx.setLineDash([4, 9]);
+    ctx.beginPath();
+    ctx.moveTo(775, 650);
+    ctx.bezierCurveTo(780, 500, 1050, 610, 1030, 470);
+    ctx.bezierCurveTo(1015, 355, 808, 550, 905, 440);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const y = 438 + Math.sin(time * .75) * 7;
+    ctx.translate(905, y);
+    ctx.scale(2.4, 2.4);
+    this.ship(ctx, -.82 + Math.sin(time * .35) * .035, time, false, false);
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = 'rgba(181,255,218,.24)';
+    ctx.lineWidth = 1;
+    const rx = 918, ry = y;
+    ctx.beginPath();
+    ctx.moveTo(rx + 52, ry + 11);
+    ctx.lineTo(rx + 77, ry + 35);
+    ctx.lineTo(rx + 121, ry + 35);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(196,227,218,.45)';
+    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.letterSpacing = '2px';
+    ctx.fillText('SD—01', rx + 83, ry + 29);
+    ctx.restore();
+  }
+
+  drawPlanet(ctx, x, y, r, time) {
+    ctx.save();
+    ctx.translate(x, y);
+    const glow = ctx.createRadialGradient(0, 0, r * .7, 0, 0, r * 2.2);
+    glow.addColorStop(0, 'rgba(255,157,131,.075)');
+    glow.addColorStop(1, 'rgba(255,157,131,0)');
+    ctx.fillStyle = glow;
+    circle(ctx, 0, 0, r * 2.2);
+    ctx.fill();
+    const body = ctx.createLinearGradient(-r, -r, r, r);
+    body.addColorStop(0, '#80645b');
+    body.addColorStop(.45, '#403f42');
+    body.addColorStop(1, '#152331');
+    ctx.fillStyle = body;
+    circle(ctx, 0, 0, r);
+    ctx.fill();
+    ctx.save();
+    circle(ctx, 0, 0, r - .5);
+    ctx.clip();
+    ctx.rotate(-.4);
+    ctx.strokeStyle = 'rgba(255,183,148,.1)';
+    ctx.lineWidth = 7;
+    for (let i = -3; i <= 3; i++) {
+      ctx.beginPath();
+      ctx.ellipse(0, i * 16, r * 1.2, 7, 0, 0, TAU);
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(255,188,159,.24)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, Math.PI * 1.1, Math.PI * 1.7);
+    ctx.stroke();
+    ctx.rotate(-.35);
+    ctx.strokeStyle = 'rgba(228,191,168,.28)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 1.7, r * .36, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(228,191,168,.12)';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 1.7, r * .36, 0, Math.PI, TAU);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  drawPlayfield(ctx) {
+    // Faint corner marks communicate the play area without a heavy frame.
+    ctx.save();
+    ctx.strokeStyle = 'rgba(181,218,225,.16)';
+    ctx.lineWidth = 1;
+    for (const [x, y, sx, sy] of [[28, 95, 1, 1], [this.worldWidth - 28, 95, -1, 1], [28, 725, 1, -1], [this.worldWidth - 28, 725, -1, -1]]) {
+      ctx.beginPath();
+      ctx.moveTo(x, y + sy * 16);
+      ctx.lineTo(x, y);
+      ctx.lineTo(x + sx * 16, y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  drawStar(ctx, star, time, opacity = 1) {
+    const x = star.x, y = star.y;
+    const r = (star.r || 7) * (1 + Math.sin(time * 3 + (star.phase || 0)) * .1);
+    ctx.save();
+    ctx.globalAlpha = opacity * Math.min(1, (star.life ?? 3) * 2);
+    const glow = ctx.createRadialGradient(x, y, 0, x, y, r * 4.8);
+    glow.addColorStop(0, 'rgba(239,238,169,.24)');
+    glow.addColorStop(1, 'rgba(239,238,169,0)');
+    ctx.fillStyle = glow;
+    circle(ctx, x, y, r * 4.8);
+    ctx.fill();
+    ctx.fillStyle = '#f4eab3';
+    sparkPath(ctx, x, y, r * 1.3);
+    ctx.fill();
+    ctx.fillStyle = '#fffae0';
+    circle(ctx, x, y, Math.max(1, r * .19));
+    ctx.fill();
+    ctx.restore();
+  }
+
+  drawMeteor(ctx, meteor, time, decorative = false) {
+    const active = meteor.active !== false;
+    const warning = !active && (meteor.warning ?? 0) > 0;
+    if (warning) this.drawWarning(ctx, meteor, time);
+    ctx.save();
+    ctx.translate(meteor.x, meteor.y);
+    if (!active) ctx.globalAlpha = .25;
+    if (decorative) ctx.globalAlpha = .6;
+    const r = meteor.r || 20;
+    if (!decorative && active) {
+      const speed = Math.hypot(meteor.vx || 0, meteor.vy || 0);
+      const angle = Math.atan2(meteor.vy || 0, meteor.vx || 1);
+      ctx.save();
+      ctx.rotate(angle);
+      const tail = ctx.createLinearGradient(-r, 0, -r - Math.min(95, speed * .28), 0);
+      tail.addColorStop(0, 'rgba(255,157,131,.1)');
+      tail.addColorStop(1, 'rgba(255,157,131,0)');
+      ctx.fillStyle = tail;
+      ctx.beginPath();
+      ctx.moveTo(0, -r * .75);
+      ctx.lineTo(-r - Math.min(95, speed * .28), 0);
+      ctx.lineTo(0, r * .75);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.rotate(meteor.rotation || 0);
+    const shape = Array.isArray(meteor.shape) && meteor.shape.length ? meteor.shape : [.88, .72, 1, .85, .79, 1, .81, .92];
+    ctx.beginPath();
+    shape.forEach((point, i) => {
+      let x, y;
+      if (typeof point === 'number') {
+        const angle = i / shape.length * TAU;
+        x = Math.cos(angle) * r * point;
+        y = Math.sin(angle) * r * point;
+      } else {
+        x = (point.x ?? point[0] ?? 0) * r;
+        y = (point.y ?? point[1] ?? 0) * r;
+      }
+      if (!i) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    const rock = ctx.createLinearGradient(-r, -r, r, r);
+    rock.addColorStop(0, '#3a3942');
+    rock.addColorStop(1, '#172330');
+    ctx.fillStyle = rock;
+    ctx.fill();
+    ctx.strokeStyle = decorative ? '#8d827c' : '#d08f82';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,175,152,.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-r * .5, -r * .1);
+    ctx.lineTo(-r * .15, -r * .4);
+    ctx.lineTo(r * .35, -r * .22);
+    ctx.moveTo(r * .15, r * .43);
+    ctx.lineTo(r * .45, r * .1);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  drawWarning(ctx, meteor, time) {
+    const tx = meteor.targetX ?? Math.min(this.worldWidth - 35, Math.max(35, meteor.x));
+    const ty = meteor.targetY ?? Math.min(710, Math.max(110, meteor.y));
+    const pulse = .4 + Math.sin(time * 12) * .2;
+    ctx.save();
+    ctx.translate(tx, ty);
+    ctx.globalAlpha = pulse;
+    ctx.strokeStyle = PEACH;
+    ctx.lineWidth = 1.2;
+    circle(ctx, 0, 0, (meteor.r || 20) + 8);
+    ctx.stroke();
+    ctx.setLineDash([3, 5]);
+    circle(ctx, 0, 0, (meteor.r || 20) + 16);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = PEACH;
+    ctx.font = 'bold 16px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('!', 0, 1);
+    ctx.restore();
+  }
+
+  drawPickup(ctx, pickup, time) {
+    const x = pickup.x, y = pickup.y;
+    const shield = pickup.type === 'shield';
+    const repair = pickup.type === 'repair' || pickup.type === 'heal';
+    const color = shield ? '#a7d3ff' : MINT;
+    const r = pickup.r || 13;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.globalAlpha = Math.min(1, (pickup.life ?? 3) * 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = shield ? 'rgba(124,176,255,.08)' : 'rgba(181,255,218,.08)';
+    const pulse = 1 + Math.sin(time * 3 + (pickup.phase || 0)) * .08;
+    circle(ctx, 0, 0, r * 1.6 * pulse);
+    ctx.fill();
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.lineWidth = 2;
+    if (repair) {
+      ctx.beginPath();
+      ctx.moveTo(-7, 0);
+      ctx.lineTo(7, 0);
+      ctx.moveTo(0, -7);
+      ctx.lineTo(0, 7);
+      ctx.stroke();
+    } else if (shield) {
+      ctx.beginPath();
+      ctx.moveTo(0, -9);
+      ctx.lineTo(7, -6);
+      ctx.lineTo(6, 3);
+      ctx.quadraticCurveTo(5, 7, 0, 10);
+      ctx.quadraticCurveTo(-5, 7, -6, 3);
+      ctx.lineTo(-7, -6);
+      ctx.closePath();
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, 7, 0, Math.PI);
+      ctx.moveTo(-7, 0);
+      ctx.lineTo(-7, -7);
+      ctx.moveTo(7, 0);
+      ctx.lineTo(7, -7);
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.fillRect(-8, -8, 3, 3);
+      ctx.fillRect(5, -8, 3, 3);
+    }
+    ctx.restore();
+  }
+
+  drawPlayer(ctx, player, time) {
+    const trail = player.trail || [];
+    const dash = player.dashTime > 0;
+    ctx.save();
+    if (trail.length > 1) {
+      for (let i = 1; i < trail.length; i++) {
+        const p = trail[i], prev = trail[i - 1];
+        const strength = p.life ?? (1 - i / trail.length);
+        ctx.strokeStyle = `rgba(181,255,218,${strength * (dash || p.dash ? .48 : .14)})`;
+        ctx.lineWidth = strength * (dash || p.dash ? 13 : 5);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(prev.x, prev.y);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+    }
+    ctx.translate(player.x, player.y);
+    if (player.magnetTime > 0) {
+      ctx.save();
+      ctx.rotate(time * .2);
+      ctx.strokeStyle = 'rgba(181,255,218,.2)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 13]);
+      circle(ctx, 0, 0, 105 + Math.sin(time * 2) * 5);
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (player.shieldTime > 0) {
+      const r = 34 + Math.sin(time * 4) * 2;
+      ctx.strokeStyle = 'rgba(167,211,255,.65)';
+      ctx.lineWidth = 1.6;
+      circle(ctx, 0, 0, r);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(167,211,255,.04)';
+      ctx.fill();
+    }
+    if (player.invincible > 0 && !dash) ctx.globalAlpha = .55 + Math.sin(time * 24) * .3;
+    this.ship(ctx, player.angle || 0, time, dash, Math.hypot(player.vx || 0, player.vy || 0) > 20);
+    ctx.restore();
+  }
+
+  ship(ctx, angle, time, dash, moving) {
+    ctx.save();
+    ctx.rotate(angle);
+    const flame = dash ? 45 : moving ? 19 : 11;
+    const flicker = this.motionReduced ? 0 : Math.sin(time * 31) * 2.5;
+    const flameGradient = ctx.createLinearGradient(-9, 0, -flame - 10, 0);
+    flameGradient.addColorStop(0, dash ? '#e9fff0' : '#b5ffda99');
+    flameGradient.addColorStop(.35, '#b5ffda44');
+    flameGradient.addColorStop(1, '#b5ffda00');
+    ctx.fillStyle = flameGradient;
+    ctx.beginPath();
+    ctx.moveTo(-10, -5);
+    ctx.quadraticCurveTo(-flame * .7, -7, -flame - 10 - flicker, 0);
+    ctx.quadraticCurveTo(-flame * .7, 7, -10, 5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.shadowColor = MINT;
+    ctx.shadowBlur = dash ? 24 : 10;
+    ctx.fillStyle = dash ? '#effff4' : MINT;
+    ctx.strokeStyle = '#e0ffe9';
+    ctx.lineWidth = .8;
+    ctx.beginPath();
+    ctx.moveTo(22, 0);
+    ctx.lineTo(-15, -14);
+    ctx.lineTo(-8, 0);
+    ctx.lineTo(-15, 14);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#132c31';
+    ctx.beginPath();
+    ctx.moveTo(12, 0);
+    ctx.lineTo(-8, -6);
+    ctx.lineTo(-4, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(19,44,49,.4)';
+    ctx.lineWidth = .7;
+    ctx.beginPath();
+    ctx.moveTo(-4, 0);
+    ctx.lineTo(-13, 11);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  drawParticles(ctx, particles, time) {
+    ctx.save();
+    for (const particle of particles) {
+      const life = Math.max(0, Math.min(1, particle.life / (particle.maxLife || 1)));
+      ctx.globalAlpha = life;
+      ctx.fillStyle = particle.color || MINT;
+      const size = (particle.size || 2) * (.4 + life * .6);
+      if (particle.type === 'ring') {
+        ctx.strokeStyle = particle.color || MINT;
+        ctx.lineWidth = 1.5;
+        circle(ctx, particle.x, particle.y, size + (1 - life) * 36);
+        ctx.stroke();
+      } else if (particle.type === 'star' || particle.type === 'spark') {
+        sparkPath(ctx, particle.x, particle.y, size * 1.5);
+        ctx.fill();
+      } else {
+        circle(ctx, particle.x, particle.y, size);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  drawFloatingTexts(ctx, texts) {
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.font = '600 15px ui-monospace, SFMono-Regular, Menlo, monospace';
+    for (const item of texts) {
+      ctx.globalAlpha = Math.min(1, Math.max(0, item.life / (item.maxLife || 1)) * 2);
+      ctx.fillStyle = item.color || MINT;
+      ctx.fillText(item.text, item.x, item.y);
+    }
+    ctx.restore();
+  }
+
+  drawVignette(ctx) {
+    const radius = Math.max(this.width, this.height) * .7;
+    const vignette = ctx.createRadialGradient(this.width * .5, this.height * .5, radius * .35, this.width * .5, this.height * .5, radius);
+    vignette.addColorStop(0, '#040a1200');
+    vignette.addColorStop(1, '#040a126b');
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, this.width, this.height);
+  }
+}
+
+return { Renderer };
+})();
+
+const { GameAudio } = (() => {
+/** Small, optional arcade cues. Call unlock() from a click/tap/key event. */
+class GameAudio {
+  constructor() {
+    this._enabled = false;
+    this._context = null;
+    this._master = null;
+    this._compressor = null;
+    this._noiseBuffer = null;
+    this._voices = new Set();
+    this._lastPickup = -Infinity;
+    this._destroyed = false;
+  }
+
+  get enabled() {
+    return this._enabled;
+  }
+
+  setEnabled(value) {
+    this._enabled = Boolean(value) && !this._destroyed;
+    if (!this._enabled) this._silence();
+    // Enabling never creates or resumes audio: unlock() needs a user gesture.
+  }
+
+  async unlock() {
+    if (this._destroyed) return false;
+    try {
+      const AudioContextClass = globalThis.AudioContext || globalThis.webkitAudioContext;
+      if (!AudioContextClass) return false;
+      if (!this._context || this._context.state === 'closed') {
+        const context = new AudioContextClass();
+        this._context = context;
+        this._master = context.createGain();
+        this._master.gain.value = 0.4;
+        this._compressor = context.createDynamicsCompressor();
+        this._compressor.threshold.value = -14;
+        this._compressor.knee.value = 12;
+        this._compressor.ratio.value = 4;
+        this._compressor.attack.value = 0.003;
+        this._compressor.release.value = 0.12;
+        this._master.connect(this._compressor);
+        this._compressor.connect(context.destination);
+      }
+      if (this._context.state !== 'running') await this._context.resume();
+      return !this._destroyed && this._context?.state === 'running';
+    } catch {
+      return false;
+    }
+  }
+
+  play(type, detail = {}) {
+    const context = this._context;
+    if (!this._enabled || this._destroyed || context?.state !== 'running') return;
+    try {
+      switch (type) {
+        case 'start':
+          [392, 523.25, 783.99].forEach((f, i) => this._tone(f, 0.22, { delay: i * 0.075, volume: 0.13 }));
+          break;
+        case 'pickup': {
+          // Keep dense collections musical and cap the number of concurrent cues.
+          if (context.currentTime - this._lastPickup < 0.035) return;
+          this._lastPickup = context.currentTime;
+          const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+          const index = Math.max(0, Math.min(5, Math.floor((Number(detail.combo) || 1) / 3)));
+          this._tone(scale[index], 0.14, { volume: 0.12 });
+          this._tone(scale[index] * 2, 0.1, { delay: 0.025, volume: 0.045 });
+          break;
+        }
+        case 'damage':
+          this._noise(0.16, { volume: 0.12, frequency: 800 });
+          this._tone(160, 0.22, { end: 65, volume: 0.17, wave: 'triangle' });
+          break;
+        case 'dash':
+          this._noise(0.16, { volume: 0.07, frequency: 2200 });
+          this._tone(220, 0.18, { end: 880, volume: 0.08, wave: 'sine' });
+          break;
+        case 'upgrade':
+          [392, 493.88, 587.33, 783.99].forEach((f, i) => this._tone(f, 0.4, { delay: i * 0.055, volume: 0.085 }));
+          break;
+        case 'upgradeChosen':
+          this._tone(659.25, 0.18, { volume: 0.12 });
+          this._tone(987.77, 0.23, { delay: 0.07, volume: 0.1 });
+          break;
+        case 'won':
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this._tone(f, i === 3 ? 0.65 : 0.25, { delay: i * 0.12, volume: 0.13 }));
+          [523.25, 659.25, 783.99].forEach(f => this._tone(f, 0.6, { delay: 0.43, volume: 0.045 }));
+          break;
+        case 'lost':
+          [392, 329.63, 261.63].forEach((f, i) => this._tone(f, 0.36, { delay: i * 0.14, volume: 0.1 }));
+          break;
+        case 'click':
+          this._tone(660, 0.06, { end: 880, volume: 0.06 });
+          break;
+      }
+    } catch {
+      // Audio is optional; device interruptions must never stop gameplay.
+    }
+  }
+
+  _register(source, nodes) {
+    while (this._voices.size >= 28) {
+      const oldest = this._voices.values().next().value;
+      this._release(oldest, true);
+    }
+    const voice = { source, nodes };
+    this._voices.add(voice);
+    source.onended = () => this._release(voice);
+    return voice;
+  }
+
+  _release(voice, stop = false) {
+    if (!voice || !this._voices.delete(voice)) return;
+    voice.source.onended = null;
+    if (stop) {
+      try { voice.source.stop(); } catch { /* Already stopped. */ }
+    }
+    for (const node of voice.nodes) {
+      try { node.disconnect(); } catch { /* Already disconnected. */ }
+    }
+  }
+
+  _tone(frequency, duration, { delay = 0, volume = 0.1, end = frequency, wave = 'sine' } = {}) {
+    const context = this._context;
+    const when = context.currentTime + delay;
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = wave;
+    oscillator.frequency.setValueAtTime(frequency, when);
+    if (end !== frequency) oscillator.frequency.exponentialRampToValueAtTime(Math.max(20, end), when + duration);
+    gain.gain.setValueAtTime(0, when);
+    gain.gain.linearRampToValueAtTime(volume, when + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+    oscillator.connect(gain);
+    gain.connect(this._master);
+    this._register(oscillator, [oscillator, gain]);
+    oscillator.start(when);
+    oscillator.stop(when + duration + 0.01);
+  }
+
+  _noise(duration, { volume = 0.08, frequency = 1200 } = {}) {
+    const context = this._context;
+    if (!this._noiseBuffer) {
+      this._noiseBuffer = context.createBuffer(1, Math.ceil(context.sampleRate * 0.25), context.sampleRate);
+      const channel = this._noiseBuffer.getChannelData(0);
+      for (let i = 0; i < channel.length; i++) channel[i] = Math.random() * 2 - 1;
+    }
+    const when = context.currentTime;
+    const source = context.createBufferSource();
+    source.buffer = this._noiseBuffer;
+    const filter = context.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(frequency, when);
+    filter.frequency.exponentialRampToValueAtTime(Math.max(80, frequency * 0.35), when + duration);
+    filter.Q.value = 0.7;
+    const gain = context.createGain();
+    gain.gain.setValueAtTime(0, when);
+    gain.gain.linearRampToValueAtTime(volume, when + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(this._master);
+    this._register(source, [source, filter, gain]);
+    source.start(when);
+    source.stop(when + duration + 0.01);
+  }
+
+  _silence() {
+    for (const voice of [...this._voices]) this._release(voice, true);
+  }
+
+  destroy() {
+    this._destroyed = true;
+    this._enabled = false;
+    this._silence();
+    this._master?.disconnect();
+    this._compressor?.disconnect();
+    const context = this._context;
+    this._context = null;
+    this._noiseBuffer = null;
+    if (context && context.state !== 'closed') {
+      try { const closing = context.close(); closing?.catch(() => {}); } catch { /* Unsupported close. */ }
+    }
+  }
+}
+
+return { GameAudio };
+})();
+
+
+const $ = (id) => document.getElementById(id);
+const elements = Object.fromEntries(['hero','orbit-note','hud','score','combo','timer','time-fill','health','wave-label','upgrade-badges','best-score','start-button','pause-button','sound-button','help-button','modal','modal-card','countdown','countdown-number','dash-indicator','dash-status','dash-fill','touch-dash','toast','announcer'].map(id=>[id,$(id)]));
+const formatScore = (value) => Math.floor(value).toString().padStart(6,'0');
+const readStored = (key,fallback) => { try{return localStorage.getItem(key)??fallback;}catch{return fallback;} };
+const saveStored = (key,value) => { try{localStorage.setItem(key,String(value));}catch{} };
+let bestScore = Math.max(0,Math.min(999999999,Number(readStored('stardrift.best','0'))||0));
+let modalType = '';
+let helpResume = false;
+let focusBeforeModal = null;
+let countdownEnd = 0;
+let countdownNumber = 0;
+let lastTime = performance.now();
+let hudTime = 0;
+let toastTimeout;
+let waveSeen = 1;
+const input = {x:600,y:470,active:false,keys:new Set()};
+const audio = new GameAudio();
+audio.setEnabled(readStored('stardrift.sound','off')==='on');
+const game = new GameEngine({onEvent:handleGameEvent});
+const renderer = new Renderer($('universe'));
+game.resize(renderer.worldWidth,renderer.worldHeight);
+elements['best-score'].textContent = formatScore(bestScore);
+updateSoundButton();
+
+function announce(message){elements.announcer.textContent=message;}
+function toast(message){
+  clearTimeout(toastTimeout);
+  elements.toast.textContent=message;
+  elements.toast.classList.add('visible');
+  toastTimeout=setTimeout(()=>elements.toast.classList.remove('visible'),2500);
+}
+function updateSoundButton(){
+  elements['sound-button'].classList.toggle('sound-enabled',audio.enabled);
+  elements['sound-button'].setAttribute('aria-label',audio.enabled?'サウンドをオフにする':'サウンドをオンにする');
+  elements['sound-button'].setAttribute('aria-pressed',String(audio.enabled));
+}
+async function toggleSound(){
+  audio.setEnabled(!audio.enabled);
+  if(audio.enabled)await audio.unlock();
+  saveStored('stardrift.sound',audio.enabled?'on':'off');
+  updateSoundButton();
+  audio.play('click');
+}
+function closeModal(){
+  elements.modal.hidden=true;
+  modalType='';
+  if(focusBeforeModal?.isConnected&&!focusBeforeModal.hidden)focusBeforeModal.focus({preventScroll:true});
+}
+function openModal(type,html,extraClass=''){
+  if(elements.modal.hidden)focusBeforeModal=document.activeElement;
+  modalType=type;
+  input.keys.clear();
+  input.active=false;
+  elements['modal-card'].className='modal-card '+extraClass;
+  elements['modal-card'].innerHTML=html;
+  elements.modal.hidden=false;
+  elements['modal-card'].focus({preventScroll:true});
+}
+function setFlightUI(active){
+  document.body.classList.toggle('playing',active);
+  elements.hero.hidden=active;
+  elements['orbit-note'].hidden=active;
+  elements.hud.hidden=!active;
+  elements['pause-button'].hidden=!active;
+  elements['dash-indicator'].hidden=!active;
+  elements['touch-dash'].hidden=!active;
+}
+function beginRun(){
+  if(countdownEnd)return;
+  closeModal();
+  audio.unlock();
+  game.reset();
+  input.keys.clear();
+  input.active=false;
+  waveSeen=1;
+  setFlightUI(true);
+  elements.countdown.hidden=false;
+  elements['countdown-number'].textContent='3';
+  countdownNumber=3;
+  countdownEnd=performance.now()+3000;
+  updateHUD();
+  announce('3秒後にスタート。移動して星を集め、スペースキーでダッシュ。');
+}
+function returnHome(){
+  countdownEnd=0;
+  elements.countdown.hidden=true;
+  closeModal();
+  game.reset();
+  input.active=false;
+  input.keys.clear();
+  setFlightUI(false);
+  elements['start-button'].focus({preventScroll:true});
+}
+function togglePause(){
+  if(countdownEnd||modalType==='help')return;
+  if(game.state==='playing')game.pause();
+  else if(game.state==='paused'){closeModal();game.resume();}
+}
+function showPause(){
+  openModal('pause',`<div class="modal-eyebrow">TAKE A BREATHER</div><h2 id="modal-title">宇宙もちょっと、ひと休み。</h2><p class="modal-description">星くずは逃げません。準備ができたら、続きを。</p><button class="primary-button" data-action="resume"><span class="play-symbol">▶</span>旅をつづける<kbd>P</kbd></button><button class="secondary-button" data-action="restart">最初から挑戦</button><button class="secondary-button" data-action="home">タイトルへ戻る</button>`);
+}
+function showHelp(){
+  if(countdownEnd)return;
+  helpResume=game.state==='playing';
+  if(helpResume)game.pause();
+  openModal('help',`<div class="modal-eyebrow">FLIGHT MANUAL</div><h2 id="modal-title">小さな宇宙の歩き方</h2><div class="help-list"><div class="help-row"><span class="help-symbol">✦</span><div><strong>星をあつめて、スコアを伸ばす</strong><p>続けてあつめるとコンボがアップ。5コンボごとに倍率が上がり、最大5倍に。</p></div></div><div class="help-row"><span class="help-symbol">◈</span><div><strong>隕石をかわして、60秒を生き抜く</strong><p>ぶつかるとライフが減ります。20秒ごとに強化を選択。最後まで生き残るとボーナス！</p></div></div><div class="help-row"><span class="help-symbol">ϟ</span><div><strong>ピンチはダッシュで切り抜ける</strong><p>進んでいる方向へ高速移動。ダッシュ中は無敵で、隕石も壊せます。最初は2秒で再充電。</p></div></div></div><div class="help-keys">移動：マウス / 指でなぞる / WASD / 矢印キー<br>ダッシュ：SPACE / 画面のϟボタン<br>一時停止：P または Esc　サウンド：M</div><button class="primary-button" data-action="close-help">${helpResume?'旅をつづける':'わかった、準備OK'}</button>`);
+}
+function closeHelp(){
+  closeModal();
+  if(helpResume&&game.state==='paused')game.resume();
+  else if(game.state==='paused')showPause();
+  else if(game.state==='upgrade')showUpgrade();
+  helpResume=false;
+}
+function showUpgrade(){
+  const symbols={magnet:'◎',speed:'ϟ',shield:'◇'};
+  openModal('upgrade',`<div class="modal-eyebrow">A LITTLE STRONGER</div><h2 id="modal-title">次の20秒、どう飛ぶ？</h2><p class="modal-description">好きな強化をひとつ選んで、旅をつづけよう。</p><div class="upgrade-grid">${game.upgradeChoices.map((choice,i)=>`<button class="upgrade-option" data-upgrade="${choice.id}"><span class="upgrade-key">${i+1}</span><span class="upgrade-icon">${symbols[choice.id]}</span><h3>${choice.title}</h3><p>${choice.description}</p></button>`).join('')}</div>`,'upgrade-card');
+  announce('機体を強化できます。3つから1つ選んでください。');
+}
+function chooseUpgrade(id){
+  if(game.chooseUpgrade(id)){closeModal();input.active=false;lastTime=performance.now();}
+}
+function showResult(won){
+  const score=game.score;
+  const isRecord=score>bestScore;
+  if(isRecord){bestScore=score;saveStored('stardrift.best',score);elements['best-score'].textContent=formatScore(score);}
+  const stats=game.stats;
+  const tip=won?'次はコンボをつないで、もっと遠くへ。':game.elapsed<20?'進みたい方向に動いてからダッシュ。隕石の中も通り抜けられます。':'ライフが減ったら、強化でシールドを選んで回復しよう。';
+  openModal('result',`<div class="result-emblem">${won?'✳':'✧'}</div><div class="modal-eyebrow">${won?'MISSION COMPLETE':'ONE MORE LITTLE ADVENTURE?'}</div><h2 id="modal-title">${won?'60秒、その先のきらめき。':'まだ、宇宙は広い。'}</h2><div class="result-score">${formatScore(score)}</div><div class="result-score-label">STARDUST SCORE${won?' · 生還ボーナス込み':''}</div>${isRecord?'<div class="new-record">NEW PERSONAL BEST</div>':''}<div class="result-stats"><div><b>${game.collected}</b><span>あつめた星</span></div><div><b>${game.maxCombo}</b><span>最大コンボ</span></div><div><b>${Math.min(60,Math.floor(stats.survived??game.elapsed))}<small>s</small></b><span>宇宙にいた時間</span></div></div><p class="result-tip">${tip}</p><button class="primary-button" data-action="restart">もう一度、宇宙へ<span class="key-badge">SPACE</span></button><button class="secondary-button" data-action="home">タイトルへ戻る</button>`);
+  announce(`${won?'クリア！':'ゲーム終了。'}スコア${score}。${isRecord?'自己ベストを更新しました。':''}`);
+}
+function handleGameEvent(event){
+  audio.play(event.type==='end'?event.reason:event.type,event);
+  switch(event.type){
+    case 'start':toast('星をあつめて、60秒を生き抜こう');break;
+    case 'damage':toast('被弾！ ダッシュで切り抜けよう');announce(`残りライフ${game.player.hp}`);break;
+    case 'pause':showPause();break;
+    case 'upgrade':showUpgrade();break;
+    case 'upgradeChosen':toast({magnet:'星くずマグネット、アップグレード！',speed:'エンジン、アップグレード！',shield:'シールド展開。ライフも回復！'}[event.id]);break;
+    case 'end':input.keys.clear();input.active=false;showResult(event.reason==='won');break;
+  }
+}
+function updateHUD(){
+  elements.score.textContent=formatScore(game.score);
+  const remaining=Math.max(0,Math.ceil(game.duration-game.elapsed));
+  elements.timer.textContent=`${Math.floor(remaining/60).toString().padStart(2,'0')}:${(remaining%60).toString().padStart(2,'0')}`;
+  elements['time-fill'].style.width=`${remaining/60*100}%`;
+  elements['time-fill'].style.background=remaining<=10?'var(--peach)':'var(--mint)';
+  const waveNames=['漂流','加速','星の嵐'];
+  elements['wave-label'].textContent=`WAVE 0${game.wave} / ${waveNames[game.wave-1]}`;
+  if(game.wave>waveSeen){waveSeen=game.wave;toast(`WAVE 0${waveSeen} · ${waveNames[waveSeen-1]}`);}
+  const healthMarkup=Array.from({length:game.player.maxHp},(_,i)=>i<game.player.hp?'♥':'<span class="empty">♥</span>').join(' ');
+  if(elements.health.innerHTML!==healthMarkup)elements.health.innerHTML=healthMarkup;
+  elements.health.setAttribute('aria-label',`残りライフ${game.player.hp}`);
+  elements.combo.textContent=game.combo>1?`${game.combo} COMBO  /  ×${game.multiplier}`:'星を集めてコンボをつなごう';
+  elements.combo.classList.toggle('hot',game.multiplier>=3);
+  const upgradeLabels={magnet:'◎ MAGNET',speed:'ϟ BOOST',shield:'◇ SHIELD'};
+  const upgrades=Object.entries(game.upgrades).filter(([,n])=>n>0).map(([id,n])=>`${upgradeLabels[id]} ${n}`);
+  elements['upgrade-badges'].textContent=upgrades.join('  ·  ')||'FLIGHT SYSTEMS ONLINE';
+  const ready=game.player.dashCooldown<=0;
+  elements['dash-indicator'].classList.toggle('cooling',!ready);
+  elements['dash-status'].textContent=ready?'DASH READY':`RECHARGING ${game.player.dashCooldown.toFixed(1)}s`;
+  elements['dash-fill'].style.width=`${Math.max(0,1-game.player.dashCooldown/game.dashMaxCooldown)*100}%`;
+  elements['touch-dash'].disabled=!ready||game.state!=='playing';
+}
+
+elements['start-button'].addEventListener('click',beginRun);
+elements['sound-button'].addEventListener('click',toggleSound);
+elements['help-button'].addEventListener('click',showHelp);
+elements['pause-button'].addEventListener('click',togglePause);
+elements['touch-dash'].addEventListener('pointerdown',(event)=>{event.preventDefault();event.stopPropagation();audio.unlock();game.dash();});
+elements['touch-dash'].addEventListener('click',(event)=>{if(event.detail===0){audio.unlock();game.dash();}});
+elements['modal-card'].addEventListener('click',(event)=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  audio.unlock();audio.play('click');
+  if(button.dataset.upgrade){chooseUpgrade(button.dataset.upgrade);return;}
+  switch(button.dataset.action){
+    case 'resume':closeModal();game.resume();break;
+    case 'restart':beginRun();break;
+    case 'home':returnHome();break;
+    case 'close-help':closeHelp();break;
+  }
+});
+function pointAt(event){
+  if(game.state!=='playing'||!elements.modal.hidden)return;
+  const point=renderer.pointerToWorld(event.clientX,event.clientY);
+  input.x=point.x;input.y=point.y;input.active=true;
+}
+$('universe').addEventListener('pointermove',pointAt);
+$('universe').addEventListener('pointerdown',(event)=>{
+  if(game.state!=='playing')return;
+  event.preventDefault();audio.unlock();pointAt(event);
+  if(event.pointerType!=='mouse')$('universe').setPointerCapture(event.pointerId);
+});
+$('universe').addEventListener('pointerleave',()=>{input.active=false;});
+$('universe').addEventListener('pointercancel',()=>{input.active=false;});
+window.addEventListener('keydown',(event)=>{
+  const key=event.key.toLowerCase();
+  if(key===' '&&event.target instanceof Element&&event.target.closest('button,a,input,textarea,select')){
+    if(event.repeat)event.preventDefault();
+    return;
+  }
+  if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(key))event.preventDefault();
+  if(key==='tab'&&!elements.modal.hidden){
+    const buttons=[...elements['modal-card'].querySelectorAll('button')];
+    const first=buttons[0],last=buttons[buttons.length-1];
+    if(event.shiftKey&&(document.activeElement===first||document.activeElement===elements['modal-card'])){event.preventDefault();last?.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+    return;
+  }
+  if(event.repeat)return;
+  if(key==='m'){toggleSound();return;}
+  if(key==='escape'&&modalType==='help'){closeHelp();return;}
+  if(key==='p'||key==='escape'){togglePause();return;}
+  if(key===' '){
+    audio.unlock();
+    if(countdownEnd)return;
+    if(modalType==='result'||(game.state==='ready'&&elements.modal.hidden))beginRun();
+    else if(game.state==='playing'&&elements.modal.hidden)game.dash();
+    return;
+  }
+  if(game.state==='upgrade'&&modalType==='upgrade'&&['1','2','3'].includes(key)){const choice=game.upgradeChoices[Number(key)-1];if(choice)chooseUpgrade(choice.id);return;}
+  if(['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright'].includes(key)&&elements.modal.hidden){input.keys.add(key);input.active=false;}
+});
+window.addEventListener('keyup',(event)=>input.keys.delete(event.key.toLowerCase()));
+function handleBlur(){
+  input.keys.clear();input.active=false;
+  if(game.state==='playing')game.pause();
+  if(countdownEnd){countdownEnd=0;elements.countdown.hidden=true;game.start();game.pause();}
+}
+window.addEventListener('blur',handleBlur);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)handleBlur();});
+window.addEventListener('resize',()=>{renderer.resize();game.resize(renderer.worldWidth,renderer.worldHeight);input.active=false;});
+window.addEventListener('pagehide',()=>audio.destroy());
+
+function frame(now){
+  const dt=Math.min((now-lastTime)/1000,.05);
+  lastTime=now;
+  if(countdownEnd){
+    const count=Math.ceil((countdownEnd-now)/1000);
+    if(count<=0){countdownEnd=0;elements.countdown.hidden=true;game.start();}
+    else if(count!==countdownNumber){countdownNumber=count;elements['countdown-number'].textContent=count;elements['countdown-number'].style.animation='none';void elements['countdown-number'].offsetWidth;elements['countdown-number'].style.animation='';}
+  }
+  game.update(dt,input);
+  renderer.render(game,now/1000,dt);
+  document.body.dataset.state=countdownEnd?'countdown':game.state;
+  if(now-hudTime>60){updateHUD();hudTime=now;}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>
