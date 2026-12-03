@@ -17,7 +17,7 @@
 </style>
 </head>
 <body>
-  <canvas id="universe" aria-label="星くずを集め、隕石をかわす宇宙ゲーム"></canvas>
+  <canvas id="universe" tabindex="-1" aria-label="星くずを集め、隕石をかわす宇宙ゲーム"></canvas>
   <div class="edge-grain" aria-hidden="true"></div>
   <header class="topbar">
     <a class="wordmark" href="./" aria-label="STARDRIFT ホーム"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 1 4 11 11 4-11 4-4 11-4-11L1 16l11-4Z"/></svg><span>STARDRIFT</span><span class="brand-caption">A LITTLE SPACE ESCAPE</span></a>
@@ -1346,7 +1346,8 @@ async function toggleSound(){
 function closeModal(){
   elements.modal.hidden=true;
   modalType='';
-  if(focusBeforeModal?.isConnected&&!focusBeforeModal.hidden)focusBeforeModal.focus({preventScroll:true});
+  if(game.state==='playing')$('universe').focus({preventScroll:true});
+  else if(focusBeforeModal?.isConnected&&!focusBeforeModal.hidden)focusBeforeModal.focus({preventScroll:true});
 }
 function openModal(type,html,extraClass=''){
   if(elements.modal.hidden)focusBeforeModal=document.activeElement;
@@ -1376,6 +1377,7 @@ function beginRun(){
   input.active=false;
   waveSeen=1;
   setFlightUI(true);
+  $('universe').focus({preventScroll:true});
   elements.countdown.hidden=false;
   elements['countdown-number'].textContent='3';
   countdownNumber=3;
@@ -1434,7 +1436,8 @@ function showResult(won){
 function handleGameEvent(event){
   audio.play(event.type==='end'?event.reason:event.type,event);
   switch(event.type){
-    case 'start':toast('星をあつめて、60秒を生き抜こう');break;
+    case 'start':$('universe').focus({preventScroll:true});toast('星をあつめて、60秒を生き抜こう');break;
+    case 'resume':$('universe').focus({preventScroll:true});break;
     case 'damage':toast('被弾！ ダッシュで切り抜けよう');announce(`残りライフ${game.player.hp}`);break;
     case 'pause':showPause();break;
     case 'upgrade':showUpgrade();break;
