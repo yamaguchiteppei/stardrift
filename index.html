@@ -1467,6 +1467,7 @@ function updateHUD(){
 }
 
 elements['start-button'].addEventListener('click',beginRun);
+document.querySelector('.wordmark').addEventListener('click',(event)=>{event.preventDefault();returnHome();});
 elements['sound-button'].addEventListener('click',toggleSound);
 elements['help-button'].addEventListener('click',showHelp);
 elements['pause-button'].addEventListener('click',togglePause);
